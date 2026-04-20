@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dinis Afreixo Oliveira</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0b;
+  --bg-card: #111113;
+  --bg-card-hover: #18181b;
+  --border: #222225;
+  --border-accent: #333338;
+  --text: #e4e4e7;
+  --text-muted: #8b8b94;
+  --text-dim: #5a5a63;
+  --accent: #6ee7b7;
+  --accent-dim: rgba(110, 231, 183, 0.08);
+  --accent-glow: rgba(110, 231, 183, 0.15);
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'DM Sans', -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --radius: 12px;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 0 2rem;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(10, 10, 11, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+nav .logo {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+}
+
+nav .nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+nav .nav-links a {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  transition: color var(--transition);
+}
+
+nav .nav-links a:hover { color: var(--accent); }
+
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text-muted);
+  margin: 5px 0;
+  transition: var(--transition);
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -30%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.hero-tag {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.hero-tag::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 .accent { color: var(--accent); }
+
+.hero-desc {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 560px;
+  margin-bottom: 2.5rem;
+  line-height: 1.7;
+}
+
+.hero-links {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.6rem;
+  border-radius: 8px;
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all var(--transition);
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 30px var(--accent-glow);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-accent);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── SECTIONS ── */
+section {
+  padding: 6rem 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+}
+
+section > h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  font-weight: 400;
+  margin-bottom: 3rem;
+}
+
+/* ── PROFILE SELECTOR ── */
+#resumo { border-top: 1px solid var(--border); }
+
+.profile-selector {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+
+.profile-btn {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  background: var(--bg-card);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.profile-btn:hover {
+  border-color: var(--border-accent);
+  color: var(--text);
+}
+
+.profile-btn.active {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.profile-content {
+  display: none;
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  max-width: 700px;
+  animation: fadeIn 0.4s ease;
+}
+
+.profile-content.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── TIMELINE ── */
+.timeline { position: relative; }
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border);
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 2.5rem;
+  padding-bottom: 3rem;
+}
+
+.timeline-item:last-child { padding-bottom: 0; }
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+}
+
+.timeline-item h3 {
+  font-family: var(--sans);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.timeline-meta {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  letter-spacing: 0.03em;
+  margin-bottom: 0.8rem;
+}
+
+.timeline-item p,
+.timeline-item li {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.timeline-item ul {
+  list-style: none;
+  margin-top: 0.5rem;
+}
+
+.timeline-item li {
+  padding-left: 1.2rem;
+  position: relative;
+  margin-bottom: 0.4rem;
+}
+
+.timeline-item li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ── PROJECT CARDS ── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.project-card:hover {
+  border-color: var(--border-accent);
+  background: var(--bg-card-hover);
+}
+
+.project-card:hover::before { opacity: 1; }
+
+.project-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.project-card h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.project-card .project-year {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.project-card .project-org {
+  font-size: 0.82rem;
+  color: var(--accent);
+  margin-bottom: 0.8rem;
+  font-weight: 500;
+}
+
+.project-card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+
+.tech-tag {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 4px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+  margin-top: 1rem;
+  transition: gap var(--transition);
+}
+
+.project-link:hover { gap: 0.7rem; }
+
+/* ── SKILLS GRID ── */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.skill-group {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.skill-group h3 {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.skill-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.skill-item {
+  font-size: 0.82rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 5px;
+  background: rgba(255,255,255,0.04);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  transition: all var(--transition);
+}
+
+.skill-item:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-dim);
+}
+
+/* profile-specific skill visibility */
+.skill-item[data-profiles] { display: none; }
+.skill-item.skill-visible { display: inline-block; }
+.skill-item:not([data-profiles]) { display: inline-block; }
+
+/* ── EDUCATION ── */
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 1.5rem;
+}
+
+.edu-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.8rem;
+}
+
+.edu-card h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.edu-card .edu-degree {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.edu-card .edu-year {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+.edu-card .edu-details {
+  margin-top: 0.8rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ── COURSEWORK ── */
+.coursework-note {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  margin-bottom: 1.5rem;
+  font-style: italic;
+}
+
+.course-list {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.course-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.8rem 1.2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: all var(--transition);
+}
+
+.course-item[data-profiles] { display: none; }
+.course-item.course-visible { display: flex; }
+.course-item:not([data-profiles]) { display: flex; }
+
+.course-item:hover {
+  border-color: var(--border-accent);
+}
+
+.course-name {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.course-desc {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  margin-top: 0.15rem;
+}
+
+.course-grade {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+  margin-left: 1rem;
+}
+
+/* ── EXTRA ── */
+.extra-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.extra-item {
+  padding: 1.2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.extra-item h4 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.extra-item p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.extra-item .extra-year {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  margin-top: 0.4rem;
+}
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+footer .footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+footer .footer-links a {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+footer .footer-links a:hover { color: var(--accent); }
+
+footer p {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  nav .nav-links { display: none; }
+
+  nav .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    background: rgba(10, 10, 11, 0.97);
+    backdrop-filter: blur(20px);
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid var(--border);
+    gap: 1rem;
+  }
+
+  .hamburger { display: block; }
+
+  .hero h1 { font-size: 2.2rem; }
+
+  section { padding: 4rem 1.2rem; }
+
+  .edu-grid { grid-template-columns: 1fr; }
+
+  .profile-selector { gap: 0.35rem; }
+
+  .profile-btn { font-size: 0.65rem; padding: 0.4rem 0.7rem; }
+
+  .course-item { flex-direction: column; gap: 0.3rem; }
+
+  .course-grade { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <span class="logo">dao_</span>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#resumo">Resumo</a></li>
+    <li><a href="#experiencia">Experiência</a></li>
+    <li><a href="#projetos">Projetos</a></li>
+    <li><a href="#formacao">Formação</a></li>
+    <li><a href="#competencias">Competências</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ── HERO ── -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Engenharia de Computadores e Informática</div>
+    <h1>Dinis Afreixo<br><span class="accent">Oliveira</span></h1>
+    <p class="hero-desc">
+      Estudante finalista na Universidade de Aveiro. De FPGAs a Kubernetes
+      — construo coisas que funcionam em todos os níveis da stack.
+    </p>
+    <div class="hero-links">
+      <a class="btn btn-primary" href="https://github.com/Dinisoliv" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 17.07 3.633 16.7 3.633 16.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.605-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+        GitHub
+      </a>
+      <a class="btn btn-outline" href="https://www.linkedin.com/in/dinis-oliveira-1698622b5/" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+      <a class="btn btn-outline" href="mailto:dinis.aoliveira@ua.pt">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4l-10 8L2 4"/></svg>
+        Email
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ── RESUMO + PERFIS ── -->
+<section id="resumo">
+  <div class="section-label">// Resumo</div>
+  <h2>Sobre mim</h2>
+
+  <div class="profile-selector">
+    <button class="profile-btn active" data-profile="all" onclick="setProfile('all')">Geral</button>
+    <button class="profile-btn" data-profile="ai" onclick="setProfile('ai')">AI / ML</button>
+    <button class="profile-btn" data-profile="cyber" onclick="setProfile('cyber')">Cybersecurity</button>
+    <button class="profile-btn" data-profile="net" onclick="setProfile('net')">Networking</button>
+    <button class="profile-btn" data-profile="emb" onclick="setProfile('emb')">Embedded / IoT</button>
+    <button class="profile-btn" data-profile="sw" onclick="setProfile('sw')">Software Eng.</button>
+    <button class="profile-btn" data-profile="cloud" onclick="setProfile('cloud')">Cloud / DevOps</button>
+  </div>
+
+  <div class="profile-content active" data-profile="all">
+    Estudante finalista de Engenharia de Computadores e Informática na Universidade de Aveiro com competências em arquitetura de computadores, redes, sistemas digitais e inteligência artificial. Experiência prática com plataformas FPGA, orquestração de containers e pipelines de dados. À procura de oportunidades em engenharia de software, sistemas embebidos ou infraestrutura cloud.
+  </div>
+
+  <div class="profile-content" data-profile="ai">
+    Estudante finalista de Engenharia de Computadores e Informática na Universidade de Aveiro com competências em aprendizagem automática, análise de séries temporais e construção de pipelines de dados. Formação sólida em matemática aplicada, estatística e inteligência artificial. Interesse em engenharia de ML, MLOps e sistemas inteligentes.
+  </div>
+
+  <div class="profile-content" data-profile="cyber">
+    Estudante finalista de Engenharia de Computadores e Informática na Universidade de Aveiro com competências em segurança informática, análise de tráfego de rede e arquitetura de computadores. Formação complementar em segurança de IoT e análise de vulnerabilidades. Interesse em cibersegurança ofensiva e defensiva, hardening de infraestruturas e resposta a incidentes.
+  </div>
+
+  <div class="profile-content" data-profile="net">
+    Estudante finalista de Engenharia de Computadores e Informática na Universidade de Aveiro com competências em redes de comunicação, protocolos de transporte e plataformas de observabilidade. Experiência com análise de protocolos, orquestração de serviços e monitorização de infraestruturas distribuídas. Interesse em engenharia de redes, telecomunicações e sistemas distribuídos.
+  </div>
+
+  <div class="profile-content" data-profile="emb">
+    Estudante finalista de Engenharia de Computadores e Informática na Universidade de Aveiro com competências em arquitetura de computadores, sistemas digitais e eletrónica. Experiência prática com plataformas FPGA (Altera DE2-115, Nexys A7), microcontroladores (PIC32, ESP32) e programação de baixo nível. Interesse em sistemas embebidos, co-design hardware–software e IoT.
+  </div>
+
+  <div class="profile-content" data-profile="sw">
+    Estudante finalista de Engenharia de Computadores e Informática na Universidade de Aveiro com competências em programação orientada a objetos, algoritmos, estruturas de dados e linguagens formais. Formação complementar em bases de dados, análise de sistemas e inteligência artificial. Interesse em engenharia de software, desenvolvimento de aplicações e arquitetura de sistemas.
+  </div>
+
+  <div class="profile-content" data-profile="cloud">
+    Estudante finalista de Engenharia de Computadores e Informática na Universidade de Aveiro com competências em orquestração de containers, automação de infraestrutura virtualizada e plataformas de observabilidade. Formação complementar em sistemas de operação, bases de dados e segurança. Interesse em engenharia de software, DevOps e infraestrutura cloud.
+  </div>
+</section>
+
+<!-- ── EXPERIÊNCIA ── -->
+<section id="experiencia">
+  <div class="section-label">// Experiência</div>
+  <h2>Experiência Profissional</h2>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <h3>Bolsa de Investigação — FPGA e Sistemas de Comunicação</h3>
+      <div class="timeline-meta">Universidade de Aveiro · Instituto de Telecomunicações · 2025</div>
+      <ul>
+        <li>Adaptação e validação de sistemas digitais baseados em FPGA com Xilinx Vivado, no contexto de um transceiver OFDM</li>
+        <li>Trabalho com modelos MATLAB/Simulink para modulação, equalização e sincronização de sinal</li>
+        <li>Integração do processador soft-core MicroBlaze com o design de referência FMCOMMS2</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJETOS ── -->
+<section id="projetos">
+  <div class="section-label">// Projetos</div>
+  <h2>Projetos Principais</h2>
+
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-card-header">
+        <h3>Monitorização e Controlo de Datacenters Dinâmicos</h3>
+        <span class="project-year">2025 – 2026</span>
+      </div>
+      <div class="project-org">Instituto de Telecomunicações · Projeto Final de Licenciatura</div>
+      <p>
+        Plataforma modular Kubernetes-native de observabilidade e benchmarking de VMs, integrando testes de stress automatizados, recolha de métricas de infraestrutura virtualizada e interface React unificada.
+      </p>
+      <p>
+        Foco no módulo de stress testing — orquestração de workloads multi-recurso (CPU, MEM, IO, NET) via Argo Workflows — e exploração de pipeline de ML para deteção de anomalias e previsão de degradação sobre séries temporais.
+      </p>
+      <div class="tech-tags">
+        <span class="tech-tag">Kubernetes</span>
+        <span class="tech-tag">k3s</span>
+        <span class="tech-tag">Argo Workflows</span>
+        <span class="tech-tag">stress-ng</span>
+        <span class="tech-tag">fio</span>
+        <span class="tech-tag">iperf3</span>
+        <span class="tech-tag">k6</span>
+        <span class="tech-tag">InfluxDB</span>
+        <span class="tech-tag">Grafana</span>
+        <span class="tech-tag">Kafka</span>
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">React</span>
+        <span class="tech-tag">Proxmox</span>
+      </div>
+      <a class="project-link" href="https://rafa2025.github.io/Site_PECI/" target="_blank">
+        Ver projeto <span>→</span>
+      </a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-card-header">
+        <h3>Transceiver OFDM em FPGA</h3>
+        <span class="project-year">2025</span>
+      </div>
+      <div class="project-org">Instituto de Telecomunicações · Bolsa de Investigação</div>
+      <p>
+        Adaptação e validação de um transceiver OFDM baseado em FPGA usando Xilinx Vivado.
+        Modelação em MATLAB/Simulink para modulação, equalização e sincronização, com integração do processador soft-core MicroBlaze e do design de referência FMCOMMS2.
+      </p>
+      <div class="tech-tags">
+        <span class="tech-tag">Xilinx Vivado</span>
+        <span class="tech-tag">VHDL</span>
+        <span class="tech-tag">MATLAB</span>
+        <span class="tech-tag">Simulink</span>
+        <span class="tech-tag">MicroBlaze</span>
+        <span class="tech-tag">FMCOMMS2</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── FORMAÇÃO ── -->
+<section id="formacao">
+  <div class="section-label">// Formação</div>
+  <h2>Formação Académica</h2>
+
+  <div class="edu-grid">
+    <div class="edu-card">
+      <h3>Universidade de Aveiro</h3>
+      <div class="edu-degree">Licenciatura em Engenharia de Computadores e Informática (LECI)</div>
+      <div class="edu-year">2022 – Presente · Aveiro, Portugal</div>
+    </div>
+    <div class="edu-card">
+      <h3>OTH Regensburg</h3>
+      <div class="edu-degree">Erasmus+ — Faculdade de Informática e Matemática</div>
+      <div class="edu-year">2025 · Regensburg, Alemanha</div>
+      <div class="edu-details">IoT Security · Applied AI · Information Security · Operating Systems · Statistics</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top: 3rem; margin-bottom: 0.5rem; font-family: var(--serif); font-size: 1.3rem; font-weight: 400;">Disciplinas Relevantes</h3>
+  <p class="coursework-note">Adaptadas ao perfil selecionado acima. As restantes disciplinas são comuns a todos os perfis.</p>
+
+  <div class="course-list" id="courseList">
+    <div class="course-item">
+      <div><div class="course-name">Arquitetura de Computadores I e II</div><div class="course-desc">Estrutura e programação de sistemas computacionais, do CPU aos periféricos (C e Assembly)</div></div>
+      <div class="course-grade">19 / 17</div>
+    </div>
+    <div class="course-item">
+      <div><div class="course-name">Laboratório de Sistemas Digitais</div><div class="course-desc">Conceção, simulação e implementação de sistemas digitais em FPGA com VHDL</div></div>
+      <div class="course-grade">18</div>
+    </div>
+    <div class="course-item">
+      <div><div class="course-name">Sinais e Sistemas Eletrónicos</div><div class="course-desc">Circuitos e eletrónica fundamental, com análise prática de sinais e dispositivos</div></div>
+      <div class="course-grade">18</div>
+    </div>
+    <div class="course-item">
+      <div><div class="course-name">Cálculo II</div><div class="course-desc">Séries, funções de várias variáveis e séries de Fourier</div></div>
+      <div class="course-grade">18</div>
+    </div>
+    <div class="course-item">
+      <div><div class="course-name">Programação Orientada a Objetos</div><div class="course-desc">POO em Java: encapsulamento, herança, polimorfismo e padrões de design</div></div>
+      <div class="course-grade">17</div>
+    </div>
+    <div class="course-item" data-profiles="net,cyber,cloud">
+      <div><div class="course-name">Redes de Comunicações I</div><div class="course-desc">Fundamentos de transporte de dados e controlo de rede (TCP/IP, routing, switching)</div></div>
+      <div class="course-grade">16</div>
+    </div>
+    <div class="course-item" data-profiles="net,cyber">
+      <div><div class="course-name">Redes de Comunicações II</div><div class="course-desc">Protocolos avançados, qualidade de serviço e tecnologias de rede</div></div>
+      <div class="course-grade">—</div>
+    </div>
+    <div class="course-item" data-profiles="ai">
+      <div><div class="course-name">Introdução à Aprendizagem Automática</div><div class="course-desc">Pipeline completo de ML: pré-processamento, treino, avaliação e deploy de modelos</div></div>
+      <div class="course-grade">—</div>
+    </div>
+    <div class="course-item" data-profiles="ai">
+      <div><div class="course-name">Métodos Probabilísticos para Eng. de Computadores e Informática</div><div class="course-desc">Probabilidade, estatística inferencial e modelos estocásticos</div></div>
+      <div class="course-grade">—</div>
+    </div>
+    <div class="course-item" data-profiles="sw,cloud">
+      <div><div class="course-name">Bases de Dados</div><div class="course-desc">Modelação relacional, SQL, normalização e otimização de consultas</div></div>
+      <div class="course-grade">—</div>
+    </div>
+    <div class="course-item" data-profiles="sw">
+      <div><div class="course-name">Análise de Sistemas</div><div class="course-desc">Modelação e especificação de requisitos, diagramas UML e processos de desenvolvimento</div></div>
+      <div class="course-grade">—</div>
+    </div>
+    <div class="course-item" data-profiles="sw,ai">
+      <div><div class="course-name">Algoritmos e Estruturas de Dados</div><div class="course-desc">Complexidade algorítmica, árvores, grafos, tabelas de hash, ordenação e pesquisa</div></div>
+      <div class="course-grade">—</div>
+    </div>
+    <div class="course-item" data-profiles="sw">
+      <div><div class="course-name">Linguagens Formais e Autómatos</div><div class="course-desc">Gramáticas, expressões regulares, autómatos finitos e linguagens formais</div></div>
+      <div class="course-grade">—</div>
+    </div>
+    <div class="course-item" data-profiles="emb">
+      <div><div class="course-name">Dispositivos Conectados</div><div class="course-desc">Programação de microcontroladores e sistemas embebidos com comunicação em rede (PIC32, ESP32)</div></div>
+      <div class="course-grade">—</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── COMPETÊNCIAS ── -->
+<section id="competencias">
+  <div class="section-label">// Competências</div>
+  <h2>Skills</h2>
+
+  <div class="skills-grid">
+
+    <div class="skill-group">
+      <h3>Programação</h3>
+      <div class="skill-items">
+        <span class="skill-item">C</span>
+        <span class="skill-item">Python</span>
+        <span class="skill-item">Java</span>
+        <span class="skill-item">VHDL</span>
+        <span class="skill-item">Assembly</span>
+        <span class="skill-item">MATLAB</span>
+        <span class="skill-item">SQL</span>
+        <span class="skill-item">Bash</span>
+        <span class="skill-item" data-profiles="sw,cloud">JavaScript</span>
+        <span class="skill-item" data-profiles="sw">C++</span>
+        <span class="skill-item" data-profiles="sw">C#</span>
+        <span class="skill-item" data-profiles="emb">Verilog</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Ferramentas</h3>
+      <div class="skill-items">
+        <span class="skill-item">Docker</span>
+        <span class="skill-item">Git</span>
+        <span class="skill-item" data-profiles="cloud,net">k3s</span>
+        <span class="skill-item" data-profiles="cloud,net">Argo Workflows</span>
+        <span class="skill-item" data-profiles="cloud,net">Grafana</span>
+        <span class="skill-item" data-profiles="cloud,net">Prometheus</span>
+        <span class="skill-item" data-profiles="cloud,net">InfluxDB</span>
+        <span class="skill-item" data-profiles="cloud,net">Kafka</span>
+        <span class="skill-item" data-profiles="ai">scikit-learn</span>
+        <span class="skill-item" data-profiles="ai">Pandas</span>
+        <span class="skill-item" data-profiles="ai">NumPy</span>
+        <span class="skill-item" data-profiles="ai">Jupyter</span>
+        <span class="skill-item" data-profiles="cyber,net">Wireshark</span>
+        <span class="skill-item" data-profiles="cyber,net">GNS3</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Hardware & EDA</h3>
+      <div class="skill-items">
+        <span class="skill-item">Xilinx Vivado</span>
+        <span class="skill-item">Quartus</span>
+        <span class="skill-item">MATLAB/Simulink</span>
+        <span class="skill-item">MicroBlaze</span>
+        <span class="skill-item" data-profiles="emb">Altera DE2-115</span>
+        <span class="skill-item" data-profiles="emb">Nexys A7</span>
+        <span class="skill-item" data-profiles="emb">PIC32</span>
+        <span class="skill-item" data-profiles="emb">ESP32</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Benchmarking</h3>
+      <div class="skill-items">
+        <span class="skill-item" data-profiles="cloud,net">stress-ng</span>
+        <span class="skill-item" data-profiles="cloud,net">fio</span>
+        <span class="skill-item" data-profiles="cloud,net">iperf3</span>
+        <span class="skill-item" data-profiles="cloud,net">k6</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Sistemas</h3>
+      <div class="skill-items">
+        <span class="skill-item">Linux (Ubuntu)</span>
+        <span class="skill-item" data-profiles="cyber">Kali Linux</span>
+        <span class="skill-item">Debian</span>
+        <span class="skill-item" data-profiles="cloud,net">Proxmox</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Idiomas</h3>
+      <div class="skill-items">
+        <span class="skill-item">Português — nativo</span>
+        <span class="skill-item">Inglês — fluente</span>
+        <span class="skill-item">Espanhol — básico</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── EXTRACURRICULAR ── -->
+<section id="extra">
+  <div class="section-label">// Extra</div>
+  <h2>Atividades</h2>
+  <div class="extra-grid">
+    <div class="extra-item">
+      <h4>AETTUA</h4>
+      <p>Marketing, Relações Externas e Eventos</p>
+      <div class="extra-year">2023 – 2025</div>
+    </div>
+    <div class="extra-item">
+      <h4>Grupo de Jovens de Válega</h4>
+      <p>Organização de iniciativas e gestão de redes sociais</p>
+      <div class="extra-year">2022 – 2026</div>
+    </div>
+    <div class="extra-item">
+      <h4>Basquetebol</h4>
+      <p>SC Beira-Mar e Illiabum Clube</p>
+      <div class="extra-year">2012 – 2025</div>
+    </div>
+    <div class="extra-item">
+      <h4>Banco Alimentar</h4>
+      <p>Voluntariado</p>
+      <div class="extra-year">2024</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer id="contacto">
+  <div class="footer-links">
+    <a href="mailto:dinis.aoliveira@ua.pt">dinis.aoliveira@ua.pt</a>
+    <a href="https://github.com/Dinisoliv" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/dinis-oliveira-1698622b5/" target="_blank">LinkedIn</a>
+  </div>
+  <p>Dinis Afreixo Oliveira · Aveiro, Portugal</p>
+</footer>
+
+<script>
+let currentProfile = 'all';
+
+function setProfile(profile) {
+  currentProfile = profile;
+
+  // Update buttons
+  document.querySelectorAll('.profile-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.profile === profile);
+  });
+
+  // Update summary text
+  document.querySelectorAll('.profile-content').forEach(el => {
+    el.classList.toggle('active', el.dataset.profile === profile);
+  });
+
+  // Update courses visibility
+  document.querySelectorAll('.course-item[data-profiles]').forEach(el => {
+    const profiles = el.dataset.profiles.split(',');
+    if (profile === 'all') {
+      el.classList.remove('course-visible');
+    } else {
+      el.classList.toggle('course-visible', profiles.includes(profile));
+    }
+  });
+
+  // Update skills visibility
+  document.querySelectorAll('.skill-item[data-profiles]').forEach(el => {
+    const profiles = el.dataset.profiles.split(',');
+    if (profile === 'all') {
+      el.classList.remove('skill-visible');
+    } else {
+      el.classList.toggle('skill-visible', profiles.includes(profile));
+    }
+  });
+
+  // Hide empty skill groups when not "all"
+  document.querySelectorAll('.skill-group').forEach(group => {
+    const items = group.querySelectorAll('.skill-item');
+    const visible = Array.from(items).some(item => {
+      if (!item.dataset.profiles) return true;
+      if (profile === 'all') return false;
+      return item.dataset.profiles.split(',').includes(profile);
+    });
+    // Also show if has non-profile items
+    const hasGeneral = group.querySelectorAll('.skill-item:not([data-profiles])').length > 0;
+    group.style.display = (visible || hasGeneral) ? '' : 'none';
+  });
+
+  // Close mobile nav
+  document.getElementById('navLinks').classList.remove('open');
+}
+
+// Smooth close mobile nav on link click
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+
+// Init
+setProfile('all');
+</script>
+
+</body>
+</html>
